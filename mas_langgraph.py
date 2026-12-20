@@ -193,6 +193,7 @@ async def run_react(llm, agent_name: str, system_prompt: str, user_content: str,
     start = time.monotonic()
     detector, tool_history = LoopDetector(max_repeats=3), []
 
+    # Модель та інструменти мають спільний бюджет часу на весь цикл.
     for _ in range(REACT_MAX_STEPS):
         remaining = REACT_TIMEOUT - (time.monotonic() - start)
         if remaining <= 0:
@@ -220,6 +221,7 @@ async def run_react(llm, agent_name: str, system_prompt: str, user_content: str,
                 result.blocked.append({"tool": name, "args": args, "reason": reason})
                 content = json.dumps({"error": f"Виклик {name} заблоковано: {reason}"}, ensure_ascii=False)
             elif name in RISKY_TOOLS:
+                # Ордер відкладаємо до рішення оператора в approval_gate.
                 if not allow_orders:
                     content = json.dumps({"error": "Користувач не просив купувати чи продавати — ордер не подається."},
                                          ensure_ascii=False)
@@ -286,6 +288,7 @@ def build_graph(llm, mcp_tools: list, search_knowledge, read_trading_policy, gen
 
     by_name = {t.name: t for t in (mcp_tools or []) if getattr(t, "name", None)}
 
+    # Кожному агенту передаємо лише потрібні йому інструменти.
     researcher_tools = [t for t in (search_knowledge, read_trading_policy) if t is not None]
     general_prompt = f"{GENERAL_PROMPT}\n\n{general_style}".strip() if general_style else GENERAL_PROMPT
 
@@ -321,6 +324,7 @@ def build_graph(llm, mcp_tools: list, search_knowledge, read_trading_policy, gen
         final_answer = "" if safe else f"Запит заблоковано: {reason_or_text}"
         output_summary = "OK" if safe else f"BLOCKED: {reason_or_text}"
 
+        # На початку нового запиту скидаємо поточний план та результати.
         payload = {
             "query": text,
             "agent_outputs": [],
@@ -349,6 +353,7 @@ def build_graph(llm, mcp_tools: list, search_knowledge, read_trading_policy, gen
 
         }
 
+        # Заблоковану репліку замінюємо за її id у спільній історії.
         if not safe and last_msg is not None and getattr(last_msg, "id", None) is not None:
             payload["messages"] = [
                 HumanMessage(content="[запит заблоковано input guardrail]", id=last_msg.id)]
@@ -554,6 +559,7 @@ def build_graph(llm, mcp_tools: list, search_knowledge, read_trading_policy, gen
         plan_list = state.get("plan") or []
         idx = state.get("current_step", 0)
         step = PlanStep(**plan_list[idx])
+        # Виконавець отримує лише tool, який передбачено для цього кроку.
         step_tools = [by_name[step.tool]] if (step.tool and step.tool in by_name) else []
 
         prev_results = state.get("results") or []
@@ -579,6 +585,7 @@ def build_graph(llm, mcp_tools: list, search_knowledge, read_trading_policy, gen
             rejected_orders=state.get("rejected_orders"),
         )
 
+        # Заявку на ордер передаємо на HITL лише після перевірки кроку.
         status, problem = check_step(step, res)
         pending = res.pending if status == "ok" else None
 
@@ -611,6 +618,7 @@ def build_graph(llm, mcp_tools: list, search_knowledge, read_trading_policy, gen
         }
 
     async def approval_gate(state: MASState) -> dict:
+        # До interrupt усередині ask_operator жоден ордер не виконується.
         args, log = ask_operator(state.get("pending_action") or {}, "portfolio_agent")
 
         pending_orig = state.get("pending_action")
@@ -624,6 +632,7 @@ def build_graph(llm, mcp_tools: list, search_knowledge, read_trading_policy, gen
             status = "rejected"
             rejected_orders = [*prev_rejected, pending_orig] if pending_orig is not None else prev_rejected
         else:
+            # Після редагування оператором повторно перевіряємо аргументи.
             allowed, guard_reason = tool_guardrail("portfolio_agent", "place_order", args, session_id)
             if not allowed:
                 note = f"[HITL] Guardrail заблокував ордер після рішення оператора: {guard_reason}."
@@ -788,6 +797,7 @@ def check_step(step: PlanStep, res: ReactResult) -> tuple[str, str]:
     if not tool_name:
         return "ok", ""
 
+    # Для ризикового tool перевіряємо заявку, для решти — фактичні виклики.
     if tool_name in RISKY_TOOLS:
         pending = res.pending
         calls = [{"args": pending, "output": ""}] if pending else []
@@ -848,6 +858,7 @@ async def open_mas(db_path=DB_PATH):
     search_knowledge = build_search_knowledge()
     llm = get_llm()
 
+    # Стан зберігається в SQLite між окремими викликами графа.
     async with AsyncSqliteSaver.from_conn_string(str(db_path)) as saver:
         graph = build_graph(
             llm=llm,
