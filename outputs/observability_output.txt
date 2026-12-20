@@ -1,0 +1,13 @@
+Трейсинг: {'enabled': True, 'project': 'hw3-mine', 'endpoint': 'https://eu.api.smith.langchain.com'}
+Відповідь: ## Що таке P/E?
+
+**P/E (Price-to-Earnings ratio)** — це мультиплікатор «ціна / прибуток», який показує, скільки доларів інвестори платять за 1 долар річного прибутку компанії.
+
+Формула:  
+**P/E = Ціна акції ÷ Прибуток на одну акцію (EPS)**  
+або  
+**P/E = Ринкова капіталізація ÷ Чистий прибуток**
+
+Н
+Токени й вартість: {'llm_calls': 7, 'input_tokens': 8033, 'output_tokens': 1796, 'total_tokens': 9829, 'cost_usd': 0.000598}
+Трейс: https://eu.smith.langchain.com/o/8314f6a5-6538-4297-8912-200e41ec85de/projects/p/d03d89c3-3bfb-49d8-886e-1c80f505d1d2/r/01a294d5-c25f-733b-9fa3-f157c849042f?poll=true

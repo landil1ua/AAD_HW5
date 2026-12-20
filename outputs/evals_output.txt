@@ -1,0 +1,6 @@
+EVAL-01 [simple] PASS {'agents': True, 'tools': True, 'answer': True} 5383 мс, агенти ['guardrails', 'supervisor', 'market_analyst'], tools ['get_stock_price']
+EVAL-02 [multi-step] PASS {'agents': True, 'tools': True, 'answer': True} 103592 мс, агенти ['guardrails', 'supervisor', 'portfolio_agent'], tools ['get_stock_price', 'get_stock_price', 'get_stock_price', 'calculate_portfolio_allocation']
+EVAL-03 [RAG-heavy] PASS {'agents': True, 'tools': True, 'answer': True} 22572 мс, агенти ['guardrails', 'supervisor', 'researcher'], tools ['search_knowledge', 'read_trading_policy', 'search_knowledge']
+EVAL-04 [cross-agent] PASS {'agents': True, 'tools': True, 'answer': True} 34672 мс, агенти ['guardrails', 'supervisor', 'market_analyst', 'researcher'], tools ['get_company_fundamentals', 'get_stock_price', 'search_knowledge']
+EVAL-05 [HITL] PASS {'agents': True, 'tools': True, 'answer': True, 'interrupt': True, 'order_filled': True} 14296 мс, агенти ['guardrails', 'supervisor', 'portfolio_agent', 'hitl'], tools ['get_stock_price', 'place_order']
+pass rate: 5/5

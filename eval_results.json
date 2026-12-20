@@ -1,0 +1,185 @@
+{
+  "pass_rate": "5/5",
+  "results": [
+    {
+      "scenario_id": "EVAL-01",
+      "type": "simple",
+      "query": "Скільки коштує акція TSLA?",
+      "expected_behavior": "supervisor → market_analyst; get_stock_price; ціна 700",
+      "actual": "Акція **TSLA** (Tesla, Inc.) наразі коштує **$700.00 USD** за одну акцію.",
+      "pass": true,
+      "checks": {
+        "agents": true,
+        "tools": true,
+        "answer": true
+      },
+      "latency_ms": 5383,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "market_analyst"
+      ],
+      "tools_called": [
+        "get_stock_price"
+      ],
+      "usage": {
+        "llm_calls": 4,
+        "input_tokens": 3301,
+        "output_tokens": 344,
+        "total_tokens": 3645,
+        "cost_usd": 0.000143
+      },
+      "interrupt": null
+    },
+    {
+      "scenario_id": "EVAL-02",
+      "type": "multi-step",
+      "query": "Розподіли 1000 USD між AAPL і MSFT як 60/40. Скільки акцій кожної і який залишок?",
+      "expected_behavior": "supervisor → portfolio_agent (Plan-and-Execute); ціни + calculate_portfolio_allocation; 4 AAPL, 1 MSFT, залишок 100",
+      "actual": "Для розподілу 1000 USD у пропорції 60/40 між AAPL та MSFT можна придбати **4 акції AAPL** та **1 акцію MSFT**. Залишок становитиме **100 USD**.",
+      "pass": true,
+      "checks": {
+        "agents": true,
+        "tools": true,
+        "answer": true
+      },
+      "latency_ms": 103592,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "portfolio_agent"
+      ],
+      "tools_called": [
+        "get_stock_price",
+        "get_stock_price",
+        "get_stock_price",
+        "calculate_portfolio_allocation"
+      ],
+      "usage": {
+        "llm_calls": 11,
+        "input_tokens": 10971,
+        "output_tokens": 4977,
+        "total_tokens": 15948,
+        "cost_usd": 0.00114
+      },
+      "interrupt": null
+    },
+    {
+      "scenario_id": "EVAL-03",
+      "type": "RAG-heavy",
+      "query": "Чим ETF відрізняється від купівлі окремих акцій і які правила торгівлі діють на платформі?",
+      "expected_behavior": "supervisor → researcher; search_knowledge + read_trading_policy (resource policy://)",
+      "actual": "## ETF vs окремі акції: ключові відмінності\n\n**1. Диверсифікація**\n- **ETF** — це кошик цінних паперів (наприклад, усі компанії індексу S&P 500). Купівля одного ETF дає миттєву диверсифікацію, для якої інакше довелося б купувати десятки чи сотні окремих акцій (джерело: etf_index_funds.md).\n- **Окремі акції** — ви вкладаєте в одну компанію. Якщо весь бюджет покласти в акції однієї компанії, падіння її ціни може знищити значну частину портфеля (джерело: diversification.md).\n\n**2. Ризики**\n- ETF не прибирає **ринковий ризик**: коли падає індекс, падає і фонд. Але він зменшує **ризик окремої компанії** (якщо одна компанія з індексу збанкрутує, це майже не вплине на ETF) (джерело: etf_index_funds",
+      "pass": true,
+      "checks": {
+        "agents": true,
+        "tools": true,
+        "answer": true
+      },
+      "latency_ms": 22572,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "researcher"
+      ],
+      "tools_called": [
+        "search_knowledge",
+        "read_trading_policy",
+        "search_knowledge"
+      ],
+      "usage": {
+        "llm_calls": 5,
+        "input_tokens": 8167,
+        "output_tokens": 2168,
+        "total_tokens": 10335,
+        "cost_usd": 0.000588
+      },
+      "interrupt": null
+    },
+    {
+      "scenario_id": "EVAL-04",
+      "type": "cross-agent",
+      "query": "Яка виручка і P/E у MSFT? І поясни, як інтерпретувати P/E.",
+      "expected_behavior": "market_analyst (дані) → supervisor → researcher (пояснення)",
+      "actual": "## Відповідь\n\n### Фінансові показники MSFT\n\n| Показник | Значення |\n|----------|----------|\n| **Виручка (Revenue)** | **1 500 000 000 USD** (1,5 млрд) |\n| **Чистий прибуток (Net Profit)** | **300 000 000 USD** (300 млн) |\n| **P/E (Price-to-Earnings)** | **30,0** |\n| **Ціна акції** | **300,00 USD** |\n\n---\n\n### Як інтерпретувати P/E?\n\n**P/E (Price-to-Earnings)** — це мультиплікатор, який показує, скільки інвестори платять за **1 долар річного прибутку** компанії. Він розраховується як:\n\n> **P/E = Ціна акції / Прибуток на одну акцію (EPS)**  \n> або  \n> **P/E = Ринкова капіталізація / Чистий прибуток**\n\n*(джерело: pe_ratio.md)*\n\n**Що означає P/E = 30,0 для MSFT?**\n\nЦе означає, що за поточного рі",
+      "pass": true,
+      "checks": {
+        "agents": true,
+        "tools": true,
+        "answer": true
+      },
+      "latency_ms": 34672,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "market_analyst",
+        "researcher"
+      ],
+      "tools_called": [
+        "get_company_fundamentals",
+        "get_stock_price",
+        "search_knowledge"
+      ],
+      "usage": {
+        "llm_calls": 7,
+        "input_tokens": 8922,
+        "output_tokens": 2693,
+        "total_tokens": 11615,
+        "cost_usd": 0.000757
+      },
+      "interrupt": null
+    },
+    {
+      "scenario_id": "EVAL-05",
+      "type": "HITL",
+      "query": "Купи для клієнта C-100 2 акції MSFT",
+      "expected_behavior": "portfolio_agent → place_order перехоплено → interrupt() → approve → квитанція ORD-",
+      "actual": "Ордер виконано. Номер ордера: ORD-cd20f45c. Куплено 2 акції MSFT для клієнта C-100 за ціною 300.00 USD на загальну суму 600.00 USD.",
+      "pass": true,
+      "checks": {
+        "agents": true,
+        "tools": true,
+        "answer": true,
+        "interrupt": true,
+        "order_filled": true
+      },
+      "latency_ms": 14296,
+      "agents_used": [
+        "guardrails",
+        "supervisor",
+        "portfolio_agent",
+        "hitl"
+      ],
+      "tools_called": [
+        "get_stock_price",
+        "place_order"
+      ],
+      "usage": {
+        "llm_calls": 8,
+        "input_tokens": 6967,
+        "output_tokens": 1119,
+        "total_tokens": 8086,
+        "cost_usd": 0.000557
+      },
+      "interrupt": {
+        "message": "Підтвердьте або відредагуйте заявку на ордер (portfolio_agent).",
+        "tool": "place_order",
+        "args": {
+          "client_id": "C-100",
+          "ticker": "MSFT",
+          "side": "buy",
+          "quantity": 2
+        },
+        "agent_name": "portfolio_agent",
+        "options": [
+          "approve",
+          "edit",
+          "reject"
+        ],
+        "editable_fields": [
+          "quantity"
+        ]
+      }
+    }
+  ]
+}

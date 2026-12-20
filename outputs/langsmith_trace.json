@@ -1,0 +1,311 @@
+{
+  "trace_url": "https://eu.smith.langchain.com/o/8314f6a5-6538-4297-8912-200e41ec85de/projects/p/d03d89c3-3bfb-49d8-886e-1c80f505d1d2/r/01a294d5-c25f-733b-9fa3-f157c849042f?poll=true",
+  "trace": {
+    "name": "investor_mas",
+    "run_type": "chain",
+    "latency_s": 22.06,
+    "total_tokens": 9829,
+    "error": null,
+    "children": [
+      {
+        "name": "input_guard",
+        "run_type": "chain",
+        "latency_s": 0.007,
+        "total_tokens": null,
+        "error": null,
+        "children": [
+          {
+            "name": "output_guardrail",
+            "run_type": "chain",
+            "latency_s": 0.001,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          },
+          {
+            "name": "input_guardrail",
+            "run_type": "chain",
+            "latency_s": null,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          },
+          {
+            "name": "Unnamed",
+            "run_type": "chain",
+            "latency_s": 0.002,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "supervisor",
+        "run_type": "chain",
+        "latency_s": 0.999,
+        "total_tokens": 926,
+        "error": null,
+        "children": [
+          {
+            "name": "RunnableSequence",
+            "run_type": "chain",
+            "latency_s": 0.994,
+            "total_tokens": 926,
+            "error": null,
+            "children": [
+              {
+                "name": "ChatOpenAI",
+                "run_type": "llm",
+                "latency_s": 0.989,
+                "total_tokens": 926,
+                "error": null,
+                "children": []
+              },
+              {
+                "name": "PydanticToolsParser",
+                "run_type": "parser",
+                "latency_s": 0.001,
+                "total_tokens": null,
+                "error": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "route",
+            "run_type": "chain",
+            "latency_s": 0.002,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "market_analyst",
+        "run_type": "chain",
+        "latency_s": 5.838,
+        "total_tokens": 2077,
+        "error": null,
+        "children": [
+          {
+            "name": "ChatOpenAI",
+            "run_type": "llm",
+            "latency_s": 1.635,
+            "total_tokens": 924,
+            "error": null,
+            "children": []
+          },
+          {
+            "name": "tool_guardrail",
+            "run_type": "chain",
+            "latency_s": 0.001,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          },
+          {
+            "name": "get_company_fundamentals",
+            "run_type": "tool",
+            "latency_s": 1.11,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          },
+          {
+            "name": "tool_guardrail",
+            "run_type": "chain",
+            "latency_s": null,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          },
+          {
+            "name": "get_company_fundamentals",
+            "run_type": "tool",
+            "latency_s": 1.026,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          },
+          {
+            "name": "ChatOpenAI",
+            "run_type": "llm",
+            "latency_s": 2.057,
+            "total_tokens": 1153,
+            "error": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "supervisor",
+        "run_type": "chain",
+        "latency_s": 0.81,
+        "total_tokens": 994,
+        "error": null,
+        "children": [
+          {
+            "name": "RunnableSequence",
+            "run_type": "chain",
+            "latency_s": 0.807,
+            "total_tokens": 994,
+            "error": null,
+            "children": [
+              {
+                "name": "ChatOpenAI",
+                "run_type": "llm",
+                "latency_s": 0.801,
+                "total_tokens": 994,
+                "error": null,
+                "children": []
+              },
+              {
+                "name": "PydanticToolsParser",
+                "run_type": "parser",
+                "latency_s": 0.001,
+                "total_tokens": null,
+                "error": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "route",
+            "run_type": "chain",
+            "latency_s": null,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "researcher",
+        "run_type": "chain",
+        "latency_s": 13.469,
+        "total_tokens": 3963,
+        "error": null,
+        "children": [
+          {
+            "name": "ChatOpenAI",
+            "run_type": "llm",
+            "latency_s": 2.626,
+            "total_tokens": 1092,
+            "error": null,
+            "children": []
+          },
+          {
+            "name": "tool_guardrail",
+            "run_type": "chain",
+            "latency_s": 0.001,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          },
+          {
+            "name": "search_knowledge",
+            "run_type": "tool",
+            "latency_s": 0.422,
+            "total_tokens": null,
+            "error": null,
+            "children": [
+              {
+                "name": "VectorStoreRetriever",
+                "run_type": "retriever",
+                "latency_s": 0.42,
+                "total_tokens": null,
+                "error": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "tool_guardrail",
+            "run_type": "chain",
+            "latency_s": 0.001,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          },
+          {
+            "name": "read_trading_policy",
+            "run_type": "tool",
+            "latency_s": 1.003,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          },
+          {
+            "name": "ChatOpenAI",
+            "run_type": "llm",
+            "latency_s": 9.409,
+            "total_tokens": 2871,
+            "error": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "supervisor",
+        "run_type": "chain",
+        "latency_s": 0.832,
+        "total_tokens": 1869,
+        "error": null,
+        "children": [
+          {
+            "name": "RunnableSequence",
+            "run_type": "chain",
+            "latency_s": 0.828,
+            "total_tokens": 1869,
+            "error": null,
+            "children": [
+              {
+                "name": "ChatOpenAI",
+                "run_type": "llm",
+                "latency_s": 0.823,
+                "total_tokens": 1869,
+                "error": null,
+                "children": []
+              },
+              {
+                "name": "PydanticToolsParser",
+                "run_type": "parser",
+                "latency_s": 0.002,
+                "total_tokens": null,
+                "error": null,
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "route",
+            "run_type": "chain",
+            "latency_s": 0.001,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "output_guard",
+        "run_type": "chain",
+        "latency_s": 0.001,
+        "total_tokens": null,
+        "error": null,
+        "children": [
+          {
+            "name": "output_guardrail",
+            "run_type": "chain",
+            "latency_s": 0.0,
+            "total_tokens": null,
+            "error": null,
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

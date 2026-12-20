@@ -1,0 +1,24 @@
+$ python mas_langgraph.py crash crash-demo-205048 "Клієнт C-200: розподіли 2000 USD між AAPL, MSFT і TSLA порівну (по 1/3). Скільки акцій кожної і який залишок?" 5
+оновлення 1: ['input_guard']
+оновлення 2: ['supervisor']
+оновлення 3: ['portfolio_planner']
+оновлення 4: ['portfolio_executor']
+оновлення 5: ['portfolio_executor']
+💥 імітуємо крах процесу після 5 оновлень
+exit code: 1
+
+--- новий процес ---
+next: ('portfolio_executor',)
+query: Клієнт C-200: розподіли 2000 USD між AAPL, MSFT і TSLA порівну (по 1/3). Скільки акцій кожної і який залишок?
+план: [{'description': 'Отримати поточні ціни акцій AAPL, MSFT і TSLA.', 'tool': 'get_stock_price', 'args': {'ticker': 'AAPL'}}, {'description': 'Отримати поточну ціну акцій MSFT.', 'tool': 'get_stock_price', 'args': {'ticker': 'MSFT'}}, {'description': 'Отримати поточну ціну акцій TSLA.', 'tool': 'get_stock_price', 'args': {'ticker': 'TSLA'}}, {'description': 'Розрахувати кількість цілих акцій для кожного тікера та залишок бюджету на основі цін і ваг (по 1/3).', 'tool': 'calculate_portfolio_allocation', 'args': {'budget_usd': 2000, 'weights': {'AAPL': 0.333333, 'MSFT': 0.333333, 'TSLA': 0.333333}}}] | поточний крок: 2
+результати: ['Крок 1/4 | Отримати поточні ціни акцій AAPL, MSFT і TSLA. | tool=get_stock_price | status=ok | obs=get_stock_price: {"ticker": "AAPL", "price": 150.0, "currency": "USD"}; get_stock_price: {"ticker": "MSFT", "price": 300.0, "currency": "USD"}; get_stock_price: {"ticker": "TSLA", "price": 700.0, "currency": "USD"} | answer=Усі ціни отримано. Тепер виконаю розрахунки.\n\n**Поточні ціни:**\n- AAPL: **150.00 USD**\n- MSFT: **300.00 USD**\n- TSLA: **700.00 USD**\n\n**Бюджет:** 2000 USD, розподіл порівну (по 1/3):\n- На кожну акцію: 2000 / 3 ≈ **666.67 USD**\n\n**Розрахунок', 'Крок 2/4 | Отримати поточну ціну акцій MSFT. | tool=get_stock_price | status=ok | obs=get_stock_price: {"ticker": "MSFT", "price": 300.0, "currency": "USD"} | answer=## Результати розрахунків\n\n**Поточні ціни (отримано):**\n| Акція | Ціна (USD) |\n|-------|-----------|\n| AAPL  | 150.00    |\n| MSFT  | 300.00    |\n| TSLA  | 700.00    |\n\n**Бюджет:** 2000 USD, розподіл порівну (по 1/3 ≈ 666.67 USD на кожну акц']
+
+--- ще один процес ---
+відповідь після відновлення: За поточними цінами (AAPL: 150 USD, MSFT: 300 USD, TSLA: 700 USD) і бюджетом 2000 USD при рівному розподілі (по 666.67 USD на акцію) виходить:
+
+- **AAPL** – 4 акції (600 USD)
+- **MSFT** – 2 акції (600 USD)
+- **TSLA** – 0 акцій (на виділену суму не вистачає навіть на одну цілу акцію)
+
+**Витрачено:** 1200 USD  
+**Залишок:** 800 USD

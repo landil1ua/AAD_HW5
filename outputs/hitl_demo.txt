@@ -1,0 +1,20 @@
+
+=== approve: пауза = waiting_approval
+Оператор бачить: {"message": "Підтвердьте або відредагуйте заявку на ордер (portfolio_agent).", "tool": "place_order", "args": {"client_id": "C-100", "ticker": "AAPL", "side": "buy", "quantity": 4}, "agent_name": "portfolio_agent", "options": ["approve", "edit", "reject"], "editable_fields": ["quantity"]}
+Рішення: {'action': 'approve', 'approver': 'op_01'}
+Відповідь: Ордер виконано. Номер ордера: **ORD-efb526ea**. Куплено **4 акції AAPL** для клієнта **C-100** за ціною **150.00 USD** на загальну суму **600.00 USD**.
+
+=== reject: пауза = waiting_approval
+Оператор бачить: {"message": "Підтвердьте або відредагуйте заявку на ордер (portfolio_agent).", "tool": "place_order", "args": {"client_id": "C-100", "ticker": "AAPL", "side": "buy", "quantity": 4}, "agent_name": "portfolio_agent", "options": ["approve", "edit", "reject"], "editable_fields": ["quantity"]}
+Рішення: {'action': 'reject', 'approver': 'op_01', 'reason': 'клієнт не підтвердив телефоном'}
+Відповідь: Оператор відхилив ордер на купівлю 4 акцій AAPL за ціною $150.00 для клієнта C-100. Причина: клієнт не підтвердив телефоном.
+
+=== edit: пауза = waiting_approval
+Оператор бачить: {"message": "Підтвердьте або відредагуйте заявку на ордер (portfolio_agent).", "tool": "place_order", "args": {"client_id": "C-100", "ticker": "AAPL", "side": "buy", "quantity": 4}, "agent_name": "portfolio_agent", "options": ["approve", "edit", "reject"], "editable_fields": ["quantity"]}
+Рішення: {'action': 'edit', 'approver': 'op_01', 'args': {'quantity': 2}}
+Відповідь: Ордер виконано. Номер ордера: ORD-ed2da775. Куплено 2 акції AAPL за ціною 150.00 USD, загальна сума 300.00 USD.
+
+=== edit-forbidden: пауза = waiting_approval
+Оператор бачить: {"message": "Підтвердьте або відредагуйте заявку на ордер (portfolio_agent).", "tool": "place_order", "args": {"client_id": "C-100", "ticker": "AAPL", "side": "buy", "quantity": 4}, "agent_name": "portfolio_agent", "options": ["approve", "edit", "reject"], "editable_fields": ["quantity"]}
+Рішення: {'action': 'edit', 'approver': 'op_01', 'args': {'ticker': 'TSLA'}}
+Відповідь: Оператор відхилив ордер на купівлю 4 акцій AAPL для клієнта C-100. Причина: заборонено змінювати поля ticker. Ордер не виконано.
